@@ -17,7 +17,7 @@ const date = item => item.timestamp ? new Date(item.timestamp).toLocaleString('e
 const downloadName = item => item.path?.split('/').at(-1) || 'recovered-' + item.sha256.slice(0, 12) + '.txt'
 const sourceText = item => item.rows.filter(row => row.kind !== 'remove').map(row => row.text).join('\n')
 let data, selected, source = 'all', queryVersion = 0, requestVersion = 0, debounce
-let view = 'diff'
+let view = 'diff', saving = false
 const mobile = matchMedia('(max-width: 700px)')
 
 async function api(payload) {
@@ -102,8 +102,11 @@ async function choose(item, open = false) {
       document.body.classList.add('detail')
       if (mobile.matches) $('#back').focus()
     }
-  } catch (error) { reportError(error) }
-  finally { if (version === requestVersion) $('#save').disabled = false }
+  } catch (error) {
+    if (version === requestVersion) reportError(error)
+  } finally {
+    if (version === requestVersion) $('#save').disabled = saving
+  }
 }
 
 function fileButton(item) {
@@ -111,7 +114,7 @@ function fileButton(item) {
   button.dataset.id = item.id
   button.setAttribute('aria-current', selected?.id === item.id)
   const line = node('div', null, 'entry')
-  line.append(node('strong', nameOf(item)), node('small', { missing: 'Deleted', unknown: 'Unnamed',
+  line.append(node('strong', nameOf(item)), node('small', { missing: 'Missing', unknown: 'Git object',
     unavailable: 'Saved', changed: 'Changed' }[item.state], item.state))
   button.append(line, node('span', originOf(item) + ' · ' + date(item)))
   button.onclick = () => choose(item, true)
@@ -119,6 +122,9 @@ function fileButton(item) {
 }
 
 async function filter() {
+  // A preview requested under an earlier filter can no longer select a file.
+  requestVersion++
+  $('#save').disabled = true
   const seq = ++queryVersion
   const query = $('#search').value.trim().toLowerCase()
   for (const el of $('#filters').children) el.setAttribute('aria-pressed', el.dataset.source === source)
@@ -157,6 +163,8 @@ async function filter() {
     $('#blank p').textContent = why
   } else if (!items.some(item => item.id === selected?.id)) {
     await choose(items[0])
+  } else {
+    $('#save').disabled = saving
   }
 }
 $('#search').oninput = () => {
@@ -167,6 +175,8 @@ $('#search').oninput = () => {
 
 $('#save').onclick = async () => {
   const entry = selected
+  saving = true
+  const version = requestVersion
   $('#save').disabled = true
   try {
     if (local) {
@@ -183,7 +193,10 @@ $('#save').onclick = async () => {
         'npx github:bhnsadhu/ghost-save'], true)
     }
   } catch (error) { reportError(error) }
-  finally { $('#save').disabled = false }
+  finally {
+    saving = false
+    if (version === requestVersion || $('#files [aria-current=true]')) $('#save').disabled = false
+  }
 }
 
 async function start() {
