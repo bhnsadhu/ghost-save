@@ -159,8 +159,10 @@ async function filter() {
       empty.append(reset)
     }
     $('#files').append(empty)
-    $('#blank h2').textContent = data.entries.length ? 'No matches' : 'No surviving copies found'
-    $('#blank p').textContent = why
+    $('#blank h2').textContent = data.entries.length ? 'Try searching the code' : 'No surviving copies found'
+    $('#blank p').textContent = data.entries.length
+      ? 'A function name or comment can find a saved copy even when Git lost the filename.'
+      : 'Check Scan details for missing histories, skipped files and scan limits.'
   } else if (!items.some(item => item.id === selected?.id)) {
     await choose(items[0])
   } else {

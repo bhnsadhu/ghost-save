@@ -65,6 +65,8 @@ article{background:white;border:1px solid #e1e0db;border-radius:19px;min-width:0
 .center,.empty{display:flex;flex-direction:column;text-align:center;gap:10px;padding:14px;align-items:center;justify-content:center;flex:1}
 .empty{margin-top:24px}
 .empty img{width:108px}
+#blank p{max-width:360px}
+@media(min-width:701px){.empty img{display:none}}
 #intro img{animation:drift 1.6s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(9px,-6px) rotate(4deg)}}
 dialog{border:0;max-width:min(430px,92vw);border-radius:24px;padding:0;box-shadow:0 18px 80px #16151c2b}
