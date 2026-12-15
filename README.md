@@ -4,7 +4,7 @@
 
 **[Try it → ghostsave.bhanusadhu.com](https://ghostsave.bhanusadhu.com)** · The browser demo uses sample files only.
 
-![GhostSave searches for shipping, finds the same code in Git and VS Code, shows what changed and downloads the saved invoice](docs/screenshots/demo.gif)
+![GhostSave searches for shipping, finds the same code in Git and VS Code, shows what changed and downloads the saved invoice](docs/screenshots/ghostsave-demo.gif)
 
 Run this from the root of a project you trust, with Git and Node.js 22.14 or newer.
 
@@ -29,7 +29,7 @@ You staged an invoice calculator, simplified it for a test and staged it again. 
 
 Try `launchDiscount` next. That function was deleted before any source captured it. The same scan that found the shipping calculation returns zero matches for this one.
 
-![A scan of the disposable corner-store project with no matches for launchDiscount](docs/screenshots/no-match.png)
+![A scan of the disposable corner-store project with no matches for launchDiscount](docs/screenshots/ghostsave-no-match.png)
 
 ## Product decisions
 
