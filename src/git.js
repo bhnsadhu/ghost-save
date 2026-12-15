@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { lstat } from 'node:fs/promises'
+import { lstat, realpath } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { MAX_BYTES } from './policy.js'
@@ -202,7 +202,11 @@ export async function scanGit({ project, emit, signal }) {
     if (!dotgit) return result('missing', 'No Git worktree at this project root.')
     if (!dotgit.isDirectory() && !dotgit.isFile()) return result('error', 'Skipped a nonstandard Git directory.')
     const root = await git(['rev-parse', '--show-toplevel'])
-    if (resolve(root.toString().replace(/\n$/, '')) !== project) return result('missing', 'Choose the Git worktree root.')
+    const worktree = resolve(root.toString().replace(/\n$/, ''))
+    // Windows temp folders can use a short DOS name while Git prints the full path.
+    if (worktree !== project && (process.platform !== 'win32' || await realpath(worktree) !== await realpath(project))) {
+      return result('missing', 'Choose the Git worktree root.')
+    }
     await collect(async (git, candidates) => {
       rememberDiff(candidates, await git(['diff', '--cached', ...rawDiff, '--']), 'Staged version')
     })

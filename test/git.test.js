@@ -146,13 +146,13 @@ test('a Git alternate cannot contribute unrelated dangling objects', async t => 
   assert.match(result.message, /shared Git object store/)
 })
 
-test('do not follow a linked .git directory', { skip: process.platform === 'win32' }, async t => {
+test('do not follow a linked .git directory', async t => {
   const { project, git, write } = fixture(t)
   write('draft', 'private to outer project')
   git('hash-object', '-w', 'draft')
   const nested = join(project, 'nested')
   mkdirSync(nested)
-  symlinkSync(join(project, '.git'), join(nested, '.git'))
+  symlinkSync(join(project, '.git'), join(nested, '.git'), 'junction')
   const result = await scanGit({ project: nested, emit: assert.fail })
   assert.equal(result.status, 'error')
 })

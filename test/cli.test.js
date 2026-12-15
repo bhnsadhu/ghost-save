@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { once } from 'node:events'
 import { mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -85,8 +86,8 @@ test('reject broad, invalid or unsafe selections before scanning', async t => {
   }
 })
 
-test('local demo serves a preview, exports a copy and cleans up on Ctrl+C',
-  { timeout: 20_000, skip: process.platform === 'win32' }, async t => {
+test('local demo serves a preview and exports an exact copy',
+  { timeout: 20_000 }, async t => {
     const { home, cwd, env, temp } = await fixture(t)
     const output = join(home, 'custom exports')
     await mkdir(output)
@@ -115,12 +116,20 @@ test('local demo serves a preview, exports a copy and cleans up on Ctrl+C',
       await new Promise(resolve => setTimeout(resolve, 20))
       list = await api({ action: 'list' })
     }
-    const { id } = list.entries.find(entry => entry.path === 'src/invoice.js')
+    const { id, sha256 } = list.entries.find(entry => entry.path === 'src/invoice.js' && entry.size === 399)
     await api({ action: 'preview', id })
     const saved = await api({ action: 'export', id })
     assert.equal(dirname(saved.directory), output)
-    child.kill('SIGINT')
-    assert.deepEqual(await exited, [0, null])
-    assert.deepEqual(await readdir(temp), [])
-    assert.match(await readFile(saved.files[0].path, 'utf8'), /calculateTotal/)
+    // Windows terminates the process directly when a parent sends a signal.
+    if (process.platform === 'win32') {
+      child.kill()
+      await exited
+    } else {
+      child.kill('SIGINT')
+      assert.deepEqual(await exited, [0, null])
+      assert.deepEqual(await readdir(temp), [])
+    }
+    const bytes = await readFile(saved.files[0].path)
+    assert.match(bytes.toString(), /calculateTotal/)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256)
   })
