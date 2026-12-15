@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { readFile, readdir, stat } from 'node:fs/promises'
-import { devNull } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { promisify } from 'node:util'
@@ -23,7 +22,7 @@ test('demo recovers a real dangling blob, two invoice versions and two deleted f
   const git = args => promisify(execFile)('git', args, {
     cwd: project, env: {
       PATH: process.env.PATH, SystemRoot: process.env.SystemRoot,
-      GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1',
+      GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1',
     },
   })
   assert.equal((await git(['rev-list', '--all', '--count'])).stdout.trim(), '0')

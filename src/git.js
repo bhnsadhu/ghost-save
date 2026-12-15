@@ -1,7 +1,6 @@
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { lstat } from 'node:fs/promises'
-import { devNull } from 'node:os'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
 import { MAX_BYTES } from './policy.js'
@@ -19,17 +18,18 @@ function timestamp(seconds) {
 }
 
 function localGit(project, signal) {
+  // Git for Windows understands /dev/null here and rejects the Node device path.
   // An inherited GIT_DIR, index or object store could point at an unrelated repo.
   const env = {
     PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, LC_ALL: 'C',
-    GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0',
+    GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0',
     GIT_NO_REPLACE_OBJECTS: '1', GIT_NO_LAZY_FETCH: '1', GIT_ALLOW_PROTOCOL: '',
     GIT_TERMINAL_PROMPT: '0',
   }
   return async (args, input = '') => {
     signal?.throwIfAborted()
     const result = execute('git', [
-      '--no-pager', '-c', 'core.fsmonitor=false', '-c', `core.hooksPath=${devNull}`,
+      '--no-pager', '-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null',
       '-c', 'core.commitGraph=false', '-c', 'core.multiPackIndex=false', ...args,
     ], { cwd: project, env, signal, encoding: 'buffer', maxBuffer: 4 * 1024 ** 2, timeout: 30_000 })
     // If git exits early, its exit status carries the error.

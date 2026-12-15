@@ -1,6 +1,6 @@
 import { execFile } from 'node:child_process'
 import { mkdir, mkdtemp, realpath, rm, writeFile } from 'node:fs/promises'
-import { devNull, tmpdir } from 'node:os'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
@@ -60,9 +60,9 @@ async function buildRepository(project) {
   // from the shell or the repository the user launched it from.
   const env = {
     PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, HOME: project,
-    GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1', GIT_ATTR_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_ATTR_NOSYSTEM: '1',
   }
-  const git = (...args) => run('git', ['-c', 'core.hooksPath=' + devNull, ...args],
+  const git = (...args) => run('git', ['-c', 'core.hooksPath=/dev/null', ...args],
     { cwd: project, env, timeout: 15_000 })
   await mkdir(join(project, 'src'), { recursive: true })
   await git('init', '--quiet', '--template=')

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFile, spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from 'node:fs/promises'
-import { devNull, tmpdir } from 'node:os'
+import { tmpdir } from 'node:os'
 import { dirname, join, parse } from 'node:path'
 import { createInterface } from 'node:readline'
 import test from 'node:test'
@@ -24,7 +24,7 @@ async function fixture(t) {
   const env = {
     PATH: process.env.PATH, SystemRoot: process.env.SystemRoot,
     HOME: home, USERPROFILE: home, TMPDIR: temp, TEMP: temp, TMP: temp,
-    GIT_CONFIG_GLOBAL: devNull, GIT_CONFIG_NOSYSTEM: '1',
+    GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1',
   }
   const run = (...args) => execute(process.execPath, [cli, ...args], { cwd, env, timeout: 15_000 })
   return { home, cwd, env, temp, run }
