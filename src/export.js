@@ -11,7 +11,7 @@ function isHistory(path) {
   return /(?:^|\/)(?:code\/user\/history|\.claude\/projects)(?:\/|$)/i.test(path.replaceAll('\\', '/'))
 }
 
-async function checkParent(destination, project, protectedRoots) {
+export async function checkParent(destination, project, protectedRoots) {
   // macOS exposes temporary paths under these system aliases. Resolve only
   // those aliases before checking each component for user-controlled links.
   let parent = resolve(destination)

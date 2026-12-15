@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Recover files · GhostSave</title>
+  <link rel="icon" href="/ghost.svg">
+  <link rel="stylesheet" href="/app/app.css">
+  <script defer src="/app/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/ghost.svg" alt="" width="31" height="31">GhostSave</div>
+    <span id="project"></span>
+    <span id="mode"></span>
+    <a id="home" href="/" target="_top" hidden>Back to site ↗</a>
+  </header>
+  <div id="intro" class="center" role="status">
+    <img src="/app/states.svg#lens" alt="" width="122" height="108">
+    <h1>Looking for saved copies…</h1><p id="sub">Checking local history</p>
+  </div>
+  <main hidden>
+    <aside>
+      <div class="title"><h1>Versions <span id="count"></span></h1>
+        <button id="report" aria-label="Scan details" title="Scan details">Scan details</button></div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" aria-label="Search filenames or code" placeholder="Search filenames or code" maxlength="240">
+      </label>
+      <div id="filters" role="group" aria-label="Filter by source"></div>
+      <div id="files" aria-label="Found versions"></div>
+    </aside>
+    <article>
+      <button id="back">← All versions</button>
+      <div id="blank" class="center">
+        <img src="/app/states.svg" alt="" width="116" height="104">
+        <h2>Select a version</h2><p>Choose a file to review its contents.</p>
+      </div>
+      <section id="review" hidden>
+        <div class="filehead">
+          <div class="filetext"><h2 id="filename"></h2><p id="meta"></p></div>
+          <button id="save" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <span>Save a copy</span>
+          </button>
+        </div>
+        <div class="views" role="group" aria-label="Preview format">
+          <button id="diff">Changes</button><button id="source">File</button>
+          <div id="delta"></div>
+        </div>
+        <div id="code" tabindex="0" aria-label="File preview"></div>
+        <div id="info"><span id="extra"></span><button id="hash">File details</button></div>
+      </section>
+    </article>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="dialog-body">
+      <button aria-label="Close dialog" id="close">×</button>
+      <img id="happy" src="/app/ghost.webp" alt="" width="112" height="112" hidden>
+      <h2 id="heading"></h2>
+      <div id="notes"></div>
+      <button id="ok" class="primary">Done</button>
+    </div>
+  </dialog>
+</body>
+</html>
