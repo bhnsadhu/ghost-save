@@ -1,0 +1,16 @@
+{
+  "name": "ghostsave",
+  "version": "0.1.0",
+  "description": "Find uncommitted code in the local history your tools kept.",
+  "type": "module",
+  "engines": { "node": ">=22.14.0" },
+  "bin": { "ghostsave": "bin/ghostsave.js" },
+  "files": ["bin", "src", "public/app", "public/ghost.svg", "public/robots.txt"],
+  "repository": "github:bhnsadhu/ghostsave",
+  "homepage": "https://ghostsave.bhanusadhu.com",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/ghostsave.js demo",
+    "start": "node bin/ghostsave.js"
+  }
+}
