@@ -186,7 +186,9 @@ $('#save').onclick = async () => {
       message('Copy saved', ['Ghost verified the saved file against the original snapshot.', result.files[0].path,
         'Your project is unchanged.'], true)
     } else {
-      const link = node('a')
+      // WebKit checks iframe blob downloads against frame-src. Use the hosting
+      // page for the download. In the standalone demo, parent is this window.
+      const link = window.parent.document.createElement('a')
       link.href = URL.createObjectURL(new Blob([sourceText(entry)], { type: 'text/plain' }))
       link.download = downloadName(entry)
       link.click()
