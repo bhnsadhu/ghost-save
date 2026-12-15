@@ -2,9 +2,9 @@
 
 **Recover code you never committed, even if you install GhostSave after the mistake.**
 
-**[Try it → ghostsave.bhanusadhu.com](https://ghostsave.bhanusadhu.com)** · The browser demo uses sample files only.
+**[Watch the 24-second recovery](https://ghostsave.bhanusadhu.com/#demo)** · [Try it with sample files](https://ghostsave.bhanusadhu.com/app/) · [Why I built it](https://ghostsave.bhanusadhu.com/#story)
 
-![GhostSave searches for shipping, finds the same code in Git and VS Code, shows what changed and downloads the saved invoice](docs/screenshots/ghostsave-demo.gif)
+![In a project with zero commits, GhostSave finds a lost shipping rule in Git and VS Code and saves a separate copy matching all 399 original bytes](docs/screenshots/recovery.gif)
 
 Run this from the root of a project you trust, with Git and Node.js 22.14 or newer.
 
@@ -29,7 +29,7 @@ You staged an invoice calculator, simplified it for a test and staged it again. 
 
 Try `launchDiscount` next. That function was deleted before any source captured it. The same scan that found the shipping calculation returns zero matches for this one.
 
-![A scan of the disposable corner-store project with no matches for launchDiscount](docs/screenshots/ghostsave-no-match.png)
+![A scan of the disposable corner-store project with no matches for launchDiscount](docs/screenshots/no-snapshot.png)
 
 ## Product decisions
 
@@ -83,11 +83,11 @@ The [demo test](test/demo.test.js) builds a real Git repository and synthetic ed
 | Current staged file | **1** unchanged version hidden | The viewer excludes a byte-for-byte match with the working file. |
 | Never-captured draft | **0** matches | The demo distinguishes a missing copy from a successful recovery. |
 
-**42 tests passed** on macOS with Node.js 22.14 and 24.16. The [sample test](test/sample.test.js) rebuilds the project and compares every web download with the local bytes. The [server tests](test/server.test.js) check access controls, preview before export and expiry.
+**[42 tests passed](https://github.com/bhnsadhu/ghost-save/actions/workflows/test.yml)** on macOS, Windows and Linux with Node.js 24, plus Linux and macOS with Node.js 22.14. The [CLI test](test/cli.test.js) verifies the exported invoice against its SHA-256. The [sample test](test/sample.test.js) checks every web download against the local bytes.
 
 **12 browser exports** matched the expected hashes in desktop and mobile Chrome layouts. Each run saved all five versions and repeated one export. A separate Git-only installation check left the working tree, index and object files unchanged.
 
-There’s no measured recovery rate for real incidents. These checks used disposable data on macOS. Linux and Windows still need end-to-end testing.
+The browser checks ran on macOS with disposable files. There’s no measured recovery rate for real incidents.
 
 ## How it was built
 
@@ -150,6 +150,6 @@ test/                Unit and integration tests
 
 - **Coverage.** Only retained UTF-8 text up to 2 MiB per file is eligible. The [scanner](src/scan.js) caps candidates at 500 or 48 MiB and checks up to 20 recent stashes. Review Scan details before treating an empty result as conclusive.
 - **Privacy.** Common secret paths and credential patterns are filtered. Other sensitive text can remain, especially in unnamed objects. Inspect recovered files before sharing or running them.
-- **Validation.** Next, test fresh installs on Linux and Windows and measure how often first-time users recover the right version without help.
+- **Validation.** Next, test the full browser flow on Linux and Windows and measure how often first-time users recover the right version without help.
 
 [Try the sample](https://ghostsave.bhanusadhu.com/app/) · [Report a problem with disposable files](.github/ISSUE_TEMPLATE/recovery.md)
