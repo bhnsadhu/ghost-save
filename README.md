@@ -1,4 +1,4 @@
-# GhostSave
+# <img src="public/app/logo.png" width="44" height="44" align="center" alt=""> GhostSave
 
 **Recover code you never committed, even if you install GhostSave after the mistake.**
 
