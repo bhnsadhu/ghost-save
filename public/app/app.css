@@ -18,7 +18,9 @@ header{height:82px;flex:none;gap:16px}
 #project:not(:empty):before{content:'/';margin-right:16px;color:#aaa9a1}
 #mode{margin-left:auto;padding:7px 11px;background:var(--yellow);font-size:12px;font-weight:620;border-radius:8px;white-space:nowrap}
 #home{white-space:nowrap;font-size:13px;font-weight:550;text-decoration:none}
-#home:hover,#report:hover,#hash:hover,#back:hover,.empty button:hover{text-decoration:underline}
+@media(hover:hover){
+  #home:hover,#report:hover,#hash:hover,#back:hover,.empty button:hover{color:#785600}
+}
 main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(274px,27%,370px) minmax(0,1fr);gap:clamp(16px,2.2vw,38px)}
 aside,article,#review{display:flex;min-height:0;flex-direction:column}
 aside{padding-top:16px}
@@ -29,9 +31,10 @@ aside{padding-top:16px}
 .search svg{position:absolute;left:13px;color:#767670}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px}
 input{padding:12px 8px 12px 40px;border:1px solid #dad9d2;border-radius:11px;background:white;width:100%;font-size:14px}
-#filters{margin:0 0 9px;gap:clamp(12px,1.6vw,28px);border-bottom:1px solid #dad9d2}
-#filters button,.views button{font-size:14px;color:#686862;font-weight:530;border-bottom:2px solid transparent;padding:11px 0;margin-bottom:-1px}
-#filters [aria-pressed=true],.views [aria-pressed=true]{color:#131310;font-weight:640;border-color:currentColor}
+#filters{margin:0 0 10px;gap:4px;flex-wrap:wrap}
+#filters button,.views button{font-size:14px;color:#60605b;font-weight:560;padding:9px 11px;border-radius:10px;white-space:nowrap}
+#filters button:hover,.views button:hover{background:#ebebe6}
+#filters [aria-pressed=true],.views [aria-pressed=true]{color:#161614;background:var(--yellow)}
 #files{overflow:auto;padding:2px}
 #files>button{text-align:left;width:100%;padding:16px 13px;border-radius:12px;border:1px solid transparent}
 #files>button:hover{background:#ecebe5}
@@ -48,8 +51,7 @@ article{background:white;border:1px solid #e1e0db;border-radius:19px;min-width:0
 #meta{font-size:13px;margin-top:6px}
 .primary{background:#1b1b19;color:white;border-radius:11px;gap:8px;padding:13px 17px;white-space:nowrap;justify-content:center;font-size:14px;font-weight:580}
 .primary:hover{background:#383832}
-.views{border-bottom:1px solid var(--line);gap:24px;padding:0 28px}
-.views button{padding:14px 0}
+.views{gap:4px;padding:6px 28px 0}
 #delta{margin-left:auto;display:flex;gap:12px;font-size:14px;font-weight:620}
 .plus,.add b{color:#11734c}
 .minus,.remove b{color:#b13639}
@@ -79,7 +81,7 @@ dialog::backdrop{background:#15140e50;backdrop-filter:blur(4px)}
 #ok{width:100%;margin-top:23px}
 @media(max-width:900px){
   .filehead{padding:18px 16px 4px}
-  .views{padding:0 16px}
+  .views{padding:6px 16px 0}
   #save{padding:12px}
   #meta{font-size:12px}
   #code{font-size:13px}
@@ -98,7 +100,6 @@ dialog::backdrop{background:#15140e50;backdrop-filter:blur(4px)}
   article,body.detail aside{display:none}
   body.detail article{display:flex;flex:1}
   aside{width:100%;padding:10px 2px 0}
-  #filters{gap:26px}
   #back{display:block;text-align:left;padding:16px 16px 0;color:#555;font-size:14px}
   #save{font-size:13px}
   .filehead{flex-direction:column;align-items:stretch;gap:12px}

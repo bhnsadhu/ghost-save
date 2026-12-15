@@ -79,7 +79,7 @@ function renderCode() {
   $('#code').replaceChildren(fragment)
   $('#code').scrollTo(0, 0)
   $('#extra').textContent = selected.truncated ? 'Partial preview · export includes the full file' :
-    diff ? 'Current → Recovered' : states[selected.state]
+    diff ? 'Current vs. recovered' : states[selected.state]
 }
 $('#source').onclick = () => { view = 'file'; renderCode() }
 $('#diff').onclick = () => { view = 'diff'; renderCode() }
