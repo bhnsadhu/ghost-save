@@ -114,15 +114,15 @@ footer .brand{margin-right:auto;font-size:25px}
   .github svg:last-child{display:none}
   .brand,footer .brand{font-size:22px;gap:4px;letter-spacing:-1.2px}
   .brand img{width:29px;height:29px}
-  .stage{display:flex;flex-direction:column;padding:12px 0 79px;text-align:center}
+  .stage{display:flex;flex-direction:column;padding:12px 0 40px;text-align:center}
   .mascot{order:-1;width:min(67vw,285px);margin:0 auto 34px}
   .shadow{filter:blur(5px)}
   h1{font-size:clamp(31px,10vw,57px);line-height:1;letter-spacing:-.05em}
-  .copy{max-width:100%}
+  .copy{max-width:100%;display:flex;flex-direction:column;align-items:center}
   .copy p{font-size:16px;line-height:1.4;max-width:370px;margin:18px auto 23px;text-wrap:balance}
-  .actions{flex-direction:column;gap:0}
+  .actions{display:contents}
   .command{width:min(100%,360px);padding:18px 15px;font-size:clamp(12px,3.57vw,14px);gap:14px;justify-content:space-between}
-  .play{position:absolute;top:100%;margin-top:18px;font-size:15px}
+  .play{order:1;margin-top:18px;font-size:15px}
   .hint{margin:11px auto 0}
   h2{font-size:clamp(36px,10vw,50px)}
   .section{padding:62px 0}
