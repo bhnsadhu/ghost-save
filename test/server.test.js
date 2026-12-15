@@ -58,9 +58,20 @@ test('serves only listed static assets on loopback with a private capability in 
   assert.equal(asset.headers.get('cache-control'), 'no-store')
   assert.match(asset.headers.get('content-security-policy'), /frame-ancestors 'none'/)
   assert.match(asset.headers.get('content-security-policy'), /connect-src 'self'/)
+  const html = await (await fetch(url.origin)).text()
+  for (const [name, size] of [['logo', 192], ['favicon', 64]]) {
+    const path = '/app/' + name + '.png'
+    assert.ok(html.includes(path))
+    const image = await fetch(url.origin + path)
+    assert.equal(image.status, 200)
+    assert.equal(image.headers.get('content-type'), 'image/png')
+    const png = Buffer.from(await image.arrayBuffer())
+    assert.equal(png.readUInt32BE(16), size)
+    assert.equal(png.readUInt32BE(20), size)
+  }
   assert.equal(asset.headers.get('access-control-allow-origin'), null)
   assert.ok((await asset.arrayBuffer()).byteLength > 0)
-  for (const path of ['/app/../../src/server.js', '/app/%2e%2e/ghost.svg', '/robots.txt', '/app/app.js?query']) {
+  for (const path of ['/app/../../src/server.js', '/app/%2e%2e/app/logo.png', '/robots.txt', '/app/app.js?query']) {
     assert.equal(await send(path), 404)
   }
   assert.equal(await send('/app/ghost.webp', { headers: { Host: 'other.test' } }), 403)

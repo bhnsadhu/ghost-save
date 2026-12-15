@@ -12,7 +12,8 @@ const assets = new Map([
   ['/app/ghost.webp', ['app/ghost.webp', 'image/webp']],
   ['/app/scan.webp', ['app/scan.webp', 'image/webp']],
   ['/app/puzzled.webp', ['app/puzzled.webp', 'image/webp']],
-  ['/ghost.svg', ['ghost.svg', 'image/svg+xml']],
+  ['/app/logo.png', ['app/logo.png', 'image/png']],
+  ['/app/favicon.png', ['app/favicon.png', 'image/png']],
 ])
 const headers = {
   'Cache-Control': 'no-store',

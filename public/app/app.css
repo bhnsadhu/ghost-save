@@ -12,7 +12,8 @@ button:disabled{opacity:.55;cursor:progress}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6b70ab;outline-offset:2px}
 header,.brand,.title,.filehead,.views,.search,#filters,#info,.entry,.primary{display:flex;align-items:center}
 header{height:82px;flex:none;gap:16px}
-.brand{font-size:23px;gap:7px;font-weight:770;letter-spacing:-1.15px}
+.brand img{flex:none;filter:drop-shadow(0 1px 2px #342b1733)}
+.brand{font-size:23px;gap:6px;font-weight:770;letter-spacing:-1.15px}
 #project{font-size:15px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #project:not(:empty):before{content:'/';margin-right:16px;color:#aaa9a1}
 #mode{margin-left:auto;padding:7px 11px;background:var(--yellow);font-size:12px;font-weight:620;border-radius:8px;white-space:nowrap}
@@ -88,6 +89,7 @@ dialog::backdrop{background:#15140e50;backdrop-filter:blur(4px)}
 @media(max-width:700px){
   body{padding:0 16px 16px}
   header{height:68px;gap:10px}
+  .brand img{width:36px;height:36px}
   .brand{font-size:20px;gap:4px}
   #project{display:none}
   #home{font-size:12px}

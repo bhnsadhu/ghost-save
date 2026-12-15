@@ -13,7 +13,6 @@
     "bin",
     "src",
     "public/app",
-    "public/ghost.svg",
     "public/robots.txt"
   ],
   "repository": "github:bhnsadhu/ghost-save",
