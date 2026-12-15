@@ -150,7 +150,7 @@ async function filter() {
     const why = data.entries.length ? 'Try another word or source.' : 'No saved versions found. Check scan details to see which sources were available.'
     const empty = node('div', null, 'empty')
     const img = node('img')
-    img.src = '/app/states.svg'
+    img.src = '/app/puzzled.webp'
     img.alt = ''
     empty.append(img, node('strong', data.entries.length ? 'No matches' : 'No versions found'), node('p', why))
     if (data.entries.length) {
@@ -225,7 +225,7 @@ async function start() {
   await filter()
 }
 start().catch(error => {
-  $('#intro h1').textContent = local ? 'Couldn’t open this scan' : 'Couldn’t open the sample'
+  $('#intro h2').textContent = local ? 'Couldn’t open this scan' : 'Couldn’t open the sample'
   $('#sub').textContent = local ? explain(error) : 'Check your connection and reload this page.'
-  $('#intro img').src = '/app/states.svg'
+  $('#intro img').src = '/app/puzzled.webp'
 })

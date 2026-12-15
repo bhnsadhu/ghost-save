@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1b1c19;background:#f6f5f1;--line:#e7e6e1;--muted:#696961;--yellow:#ffde27}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1b1c19;background:#f6f5f1;font-variant-numeric:tabular-nums;--line:#e7e6e1;--muted:#696961;--yellow:#ffde27}
 body{margin:0;padding:0 clamp(14px,2.6vw,44px) 3vh;max-width:1700px;margin-inline:auto;display:flex;flex-direction:column;height:100dvh}
 [hidden]{display:none!important}
 h1,h2,p{margin:0}
@@ -64,7 +64,7 @@ article{background:white;border:1px solid #e1e0db;border-radius:19px;min-width:0
 #back{display:none}
 .center,.empty{display:flex;flex-direction:column;text-align:center;gap:10px;padding:14px;align-items:center;justify-content:center;flex:1}
 .empty{margin-top:24px}
-.empty img{width:84px}
+.empty img{width:108px}
 #intro img{animation:drift 1.6s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(9px,-6px) rotate(4deg)}}
 dialog{border:0;max-width:min(430px,92vw);border-radius:24px;padding:0;box-shadow:0 18px 80px #16151c2b}
@@ -79,12 +79,12 @@ dialog::backdrop{background:#15140e50;backdrop-filter:blur(4px)}
   .views{padding:0 16px}
   #save{padding:12px}
   #meta{font-size:12px}
-  #code{font-size:12px}
+  #code{font-size:13px}
   #code>div{padding-left:0}
   #code i,#code b{min-width:26px}
 }
 @media(max-width:700px){
-  body{padding:0 14px 14px}
+  body{padding:0 16px 16px}
   header{height:68px;gap:10px}
   .brand{font-size:20px;gap:4px}
   #project{display:none}

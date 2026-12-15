@@ -38,7 +38,7 @@
     <section class="hero">
       <div class="wrap stage">
         <div class="copy">
-          <h1>Recover code<br>you never<br>committed.</h1>
+          <h1>Recover code you<br>never committed.</h1>
           <p>Ghost finds lost work in Git and VS Code history, even if you install it after the accident.</p>
           <div class="actions">
             <button class="command" aria-label="Copy terminal command" title="Copy terminal command">
@@ -65,11 +65,11 @@
         <p>An edit wiped out the shipping logic. Search for <strong>shipping</strong> and download the earlier version. This demo uses sample files only.</p>
         <a href="/app/">Open full demo ↗</a>
       </div>
-      <div class="screen"><iframe src="/app/" loading="lazy" title="Interactive recovery demo with five sample versions"></iframe></div>
+      <div class="screen" data-ui><iframe src="/app/" loading="lazy" title="Interactive recovery demo with five sample versions"></iframe></div>
     </section>
 
     <section class="wrap section split" id="how">
-      <div><h2>How it works</h2><img class="detective" src="/app/states.svg#lens" width="154" height="137" alt="Ghost with a magnifying glass"></div>
+      <div><h2>How it works</h2><img class="detective" src="/app/scan.webp" width="240" height="240" alt="Ghost with a magnifying glass"></div>
       <ol>
         <li><h3>Scan the project.</h3><p>Run the command in your project folder. Ghost checks staged changes, stashes, discarded Git objects and VS Code Local History on your machine.</p></li>
         <li><h3>Look for a line you remember.</h3><p>Search for a filename, function or comment. Git sometimes keeps the code without its name. Review the saved text and compare it with the current file when available.</p></li>
@@ -78,7 +78,7 @@
     </section>
 
     <section class="wrap section split" id="faq">
-      <h2>FAQ</h2>
+      <div><h2>FAQ</h2><img class="detective" src="/app/puzzled.webp" width="240" height="240" alt="A puzzled Ghost"></div>
       <div>
         <details open><summary>Do I need GhostSave installed before I lose a file?</summary>
           <p>No. Ghost looks for snapshots your tools already kept. Run it as soon as you notice the loss, before old history expires or Git removes unreachable objects.</p></details>

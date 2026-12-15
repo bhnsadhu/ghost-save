@@ -10,7 +10,8 @@ const assets = new Map([
   ['/app/app.js', ['app/app.js', 'text/javascript; charset=utf-8']],
   ['/app/app.css', ['app/app.css', 'text/css; charset=utf-8']],
   ['/app/ghost.webp', ['app/ghost.webp', 'image/webp']],
-  ['/app/states.svg', ['app/states.svg', 'image/svg+xml']],
+  ['/app/scan.webp', ['app/scan.webp', 'image/webp']],
+  ['/app/puzzled.webp', ['app/puzzled.webp', 'image/webp']],
   ['/ghost.svg', ['ghost.svg', 'image/svg+xml']],
 ])
 const headers = {
