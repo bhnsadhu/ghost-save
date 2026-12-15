@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostSave — Recover code you never committed</title>
+  <meta name="description" content="Lost a file or overwrote a function? Find copies in Git and VS Code history, compare changes, and save a separate copy. Works locally, even if you install it after the accident.">
+  <meta name="theme-color" content="#ffdf28">
+  <link rel="canonical" href="https://ghostsave.bhanusadhu.com/">
+  <link rel="icon" href="/ghost.svg" type="image/svg+xml">
+  <link rel="preload" href="/type/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/site.js"></script>
+  <meta property="og:title" content="GhostSave — Recover code you never committed">
+  <meta property="og:description" content="Search the copies your tools already saved. Run locally or try the sample project in your browser.">
+  <meta property="og:image" content="https://ghostsave.bhanusadhu.com/social.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ghostsave.bhanusadhu.com/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header id="top">
+    <nav class="wrap" aria-label="Main">
+      <a href="/" class="brand"><img src="/ghost.svg" width="38" height="38" alt="">GhostSave</a>
+      <div class="links">
+        <a href="#demo">Demo</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="github" href="https://github.com/bhnsadhu/ghost-save">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.8-.26.8-.57v-2.22c-3.34.72-4.04-1.41-4.04-1.41-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1a2.55 2.55 0 0 1 .76-1.59c-2.67-.3-5.47-1.32-5.47-5.91 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.6-5.49 5.9.43.38.82 1.11.82 2.23v3.24c0 .32.22.68.83.57A11.8 11.8 0 0 0 12 .5Z"/></svg>
+        <span>Star on GitHub</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5 13 3m-9 0h9v9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap stage">
+        <div class="copy">
+          <h1>Recover code<br>you never<br>committed.</h1>
+          <p>Ghost finds lost work in Git and VS Code history, even if you install it after the accident.</p>
+          <div class="actions">
+            <button class="command" aria-label="Copy terminal command" title="Copy terminal command">
+              <code>npx github:bhnsadhu/ghost-save</code>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
+            </button>
+            <a class="play" href="#demo"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.5-4.2z" fill="#ffdf28"/></svg>Try the demo</a>
+          </div>
+          <div class="hint" role="status">Run in your project folder · Node.js 22.14+</div>
+        </div>
+        <div class="mascot">
+          <div class="shadow"></div>
+          <img src="/app/ghost.webp" alt="Ghost hugging a yellow folder of recovered code" width="1100" height="1100" fetchpriority="high">
+          <svg class="marks" viewBox="0 0 70 68" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M15 13 32 31M47 6l2 15M4 44l15 4"/></svg>
+          <svg class="shine" viewBox="0 0 64 72" fill="currentColor" aria-hidden="true"><path d="M34 6Q31 31 58 37Q31 37 29 66Q29 40 5 35Q30 34 34 6Z"/></svg>
+          <svg class="small shine" viewBox="0 0 64 72" fill="currentColor" aria-hidden="true"><path d="M34 6Q31 31 58 37Q31 37 29 66Q29 40 5 35Q30 34 34 6Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="demo">
+      <h2>Find the missing code.</h2>
+      <div class="intro">
+        <p>An edit wiped out the shipping logic. Search for <strong>shipping</strong> and download the earlier version. This demo uses sample files only.</p>
+        <a href="/app/">Open full demo ↗</a>
+      </div>
+      <div class="screen"><iframe src="/app/" loading="lazy" title="Interactive recovery demo with five sample versions"></iframe></div>
+    </section>
+
+    <section class="wrap section split" id="how">
+      <div><h2>How it works</h2><img class="detective" src="/app/states.svg#lens" width="154" height="137" alt="Ghost with a magnifying glass"></div>
+      <ol>
+        <li><h3>Scan the project.</h3><p>Run the command in your project folder. Ghost checks staged changes, stashes, discarded Git objects and VS Code Local History on your machine.</p></li>
+        <li><h3>Look for a line you remember.</h3><p>Search for a filename, function or comment. Git sometimes keeps the code without its name. Review the saved text and compare it with the current file when available.</p></li>
+        <li><h3>Save a separate copy.</h3><p>Choose the version you want. Ghost writes it to a fresh folder outside your project and verifies that every byte matches the snapshot.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap section split" id="faq">
+      <h2>FAQ</h2>
+      <div>
+        <details open><summary>Do I need GhostSave installed before I lose a file?</summary>
+          <p>No. Ghost looks for snapshots your tools already kept. Run it as soon as you notice the loss, before old history expires or Git removes unreachable objects.</p></details>
+        <details><summary>What if I never committed anything?</summary>
+          <p>Staging a file can leave a copy in Git, even in a project with zero commits. VS Code can also retain versions when you save. If no copy survived, Ghost can’t recover it.</p></details>
+        <details><summary>Does my code leave my computer?</summary>
+          <p>The scan and viewer run on your machine. The first npx run downloads the tool from GitHub. The online demo uses only the example project. Keep the private viewer link and any recovered files to yourself.</p></details>
+        <details><summary>Which files and tools are supported?</summary>
+          <p>Ghost looks for UTF-8 text up to 2 MiB per file. It checks local Git and VS Code history by default. Add <code>--sessions</code> to check supported local session logs for complete, confirmed writes. Common secret filenames and credential patterns are filtered, but review every copy.</p></details>
+        <details><summary>Where do my files go?</summary>
+          <p>Look for a new <code>ghostsave-</code> folder in Downloads or your home folder. You can set another existing folder outside the project with <code>--output</code>. Each export gets its own folder.</p></details>
+        <details><summary>Is GhostSave free?</summary>
+          <p>Yes. No account or subscription. You’ll need Git and Node.js 22.14 or newer for the local tool. You can <a href="https://github.com/bhnsadhu/ghost-save">inspect the code on GitHub</a>.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <a class="brand" href="#top"><img src="/ghost.svg" width="34" height="34" alt="">GhostSave</a>
+    <a href="https://github.com/bhnsadhu/ghost-save">GitHub ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </div></footer>
+</body>
+</html>

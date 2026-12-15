@@ -1,0 +1,13 @@
+.env*
+.taste-skill/
+.github/
+node_modules/
+test/
+bin/
+src/
+scripts/
+docs/
+*.md
+*.tgz
+coverage/
+dist/
