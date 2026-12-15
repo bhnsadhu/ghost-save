@@ -24,14 +24,13 @@
     <nav class="wrap" aria-label="Main">
       <a href="/" class="brand"><img src="/app/logo.png" width="50" height="50" alt="">GhostSave</a>
       <div class="links">
+        <a href="#story">Why GhostSave</a>
         <a href="#demo">Demo</a>
-        <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
       </div>
       <a class="github" href="https://github.com/bhnsadhu/ghost-save">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.8-.26.8-.57v-2.22c-3.34.72-4.04-1.41-4.04-1.41-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1a2.55 2.55 0 0 1 .76-1.59c-2.67-.3-5.47-1.32-5.47-5.91 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.6-5.49 5.9.43.38.82 1.11.82 2.23v3.24c0 .32.22.68.83.57A11.8 11.8 0 0 0 12 .5Z"/></svg>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path id="octocat" fill="currentColor" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.6.1.8-.26.8-.57v-2.22c-3.34.72-4.04-1.41-4.04-1.41-.55-1.38-1.34-1.75-1.34-1.75-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1a2.55 2.55 0 0 1 .76-1.59c-2.67-.3-5.47-1.32-5.47-5.91 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.31 1.23a11.5 11.5 0 0 1 6.04 0c2.3-1.55 3.31-1.23 3.31-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.81 5.6-5.49 5.9.43.38.82 1.11.82 2.23v3.24c0 .32.22.68.83.57A11.8 11.8 0 0 0 12 .5Z"/></svg>
         <span>Star on GitHub</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 12.5 13 3m-9 0h9v9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </nav>
   </header>
@@ -46,7 +45,7 @@
               <code>npx github:bhnsadhu/ghost-save</code>
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
             </button>
-            <a class="play" href="#demo"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.5-4.2z" fill="#ffdf28"/></svg>Try the demo</a>
+            <a class="play" href="#demo"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 7.8v8.4l6.5-4.2z" fill="#ffdf28"/></svg>Watch demo</a>
           </div>
           <div class="hint" role="status">Run in your project folder · Node.js 22.14+</div>
         </div>
@@ -60,22 +59,90 @@
       </div>
     </section>
 
-    <section class="wrap section" id="demo">
-      <h2>Find the missing code.</h2>
-      <div class="intro">
-        <p>An edit wiped out the shipping logic. Search for <strong>shipping</strong> and download the earlier version. This demo uses sample files only.</p>
-        <a href="/app/">Open full demo ↗</a>
+    <section id="story" class="story">
+      <div class="wrap">
+        <h2>Why I built GhostSave</h2>
+        <div class="story-grid">
+          <p>I was scrolling through GitHub issues when a line about three days of work caught my eye. Someone had switched branches, expecting their changes to come with them.</p>
+          <figure>
+            <blockquote>“It's 3 days work that seems to have vanished.”</blockquote>
+            <figcaption>
+              <a href="https://github.com/desktop/desktop/issues/9670" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#octocat"/></svg>
+                @nimmolo <span>on GitHub</span>
+              </a>
+            </figcaption>
+          </figure>
+          <p>I kept scrolling. On Stack Overflow, someone had run <code>git reset --hard</code> before committing. One question stuck with me.</p>
+          <figure>
+            <blockquote>“Is there any way to get this code back? <mark>Was it logged anywhere?</mark>”</blockquote>
+            <figcaption>
+              <a href="https://stackoverflow.com/questions/6769272/can-you-undo-git-reset-hard-head-if-never-having-made-a-commit" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke-width="2.4"><path stroke="#b9b9b7" d="M3 15v7h18v-7"/><path stroke="#ff923d" d="M6 18h12M6.5 14l12 1M8 10l11 3M10 6l10 5M14 2l8 7"/></svg>
+                Justin Meltzer <span>on Stack Overflow</span>
+              </a>
+              <a class="license" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="discovery">
+          <img src="/app/scan.webp" alt="Ghost looking through a magnifying glass" width="246" height="246" loading="lazy">
+          <div>
+            <h3>So I tried to lose some code.</h3>
+            <p>I staged a file with a free shipping rule, edited the rule out, then staged the file again. Zero commits. Git still had <strong>all 399 bytes</strong> of the original, filed under a long string of letters and numbers.</p>
+            <p>I remembered the word “shipping.” That should’ve been enough to find it. So I built GhostSave. You can search Git and VS Code history for a word you remember, compare copies, and save one without changing your project.</p>
+          </div>
+        </div>
       </div>
-      <div class="screen" data-ui><iframe src="/app/" loading="lazy" title="Interactive recovery demo with five sample versions"></iframe></div>
     </section>
 
-    <section class="wrap section split" id="how">
-      <div><h2>How it works</h2><img class="detective" src="/app/scan.webp" width="240" height="240" alt="Ghost with a magnifying glass"></div>
-      <ol>
-        <li><h3>Scan the project.</h3><p>Run the command in your project folder. Ghost checks staged changes, stashes, discarded Git objects and VS Code Local History on your machine.</p></li>
-        <li><h3>Look for a line you remember.</h3><p>Search for a filename, function or comment. Git sometimes keeps the code without its name. Review the saved text and compare it with the current file when available.</p></li>
-        <li><h3>Save a separate copy.</h3><p>Choose the version you want. Ghost writes it to a fresh folder outside your project and verifies that every byte matches the snapshot.</p></li>
-      </ol>
+    <section class="wrap section showcase" id="demo">
+      <div class="heading-row">
+        <h2>Watch the recovery.</h2>
+        <div class="switch" role="group" aria-label="Demo mode">
+          <button type="button" id="watch" aria-pressed="true" aria-controls="movie">Video</button>
+          <button type="button" id="try" aria-pressed="false" aria-controls="practice">Try it yourself</button>
+        </div>
+      </div>
+      <div id="movie">
+        <div class="player">
+          <video width="1560" height="1044" preload="none" playsinline controls poster="/demo/recovery.webp" aria-label="GhostSave recovers the original invoice from a project with zero commits" aria-describedby="movie-note">
+            <source src="/demo/recovery.mp4" type="video/mp4">
+            <track kind="captions" src="/demo/recovery.vtt" srclang="en" label="English">
+            <a href="/demo/recovery.mp4">Download the recovery video</a>
+          </video>
+          <button class="cover" aria-label="Play the 24-second recovery video" hidden>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4.5a1 1 0 0 1 1.5-.87l13 7.5a1 1 0 0 1 0 1.74l-13 7.5A1 1 0 0 1 6 19.5Z"/></svg>
+          </button>
+        </div>
+        <div class="chapters" role="group" aria-label="Jump to a video chapter">
+          <button data-time="0" aria-current="true">
+            <time datetime="PT0S">0:00</time>
+            <span><strong>Lose the shipping rule</strong>The second edit replaces the only copy you can see.</span>
+          </button>
+          <button data-time="5.12">
+            <time datetime="PT5S">0:05</time>
+            <span><strong>Run GhostSave</strong>Start in the project folder, even after the mistake.</span>
+          </button>
+          <button data-time="8.16">
+            <time datetime="PT8S">0:08</time>
+            <span><strong>Search for “shipping”</strong>Find the unnamed Git copy and compare the VS Code snapshot.</span>
+          </button>
+          <button data-time="18.04">
+            <time datetime="PT18S">0:18</time>
+            <span><strong>Save a separate copy</strong>Verify that every byte matches and the working file stays unchanged.</span>
+          </button>
+        </div>
+        <p id="movie-note">24 seconds · Silent walkthrough with sample files · <a href="/demo/recovery.mp4" download="GhostSave.mp4">Download video</a></p>
+      </div>
+      <div id="practice" hidden>
+        <div class="intro">
+          <p>Find the missing rule yourself. Search for <strong>shipping</strong> and download the earlier invoice. Only sample files are used.</p>
+          <a href="/app/">Open full demo</a>
+        </div>
+        <div class="screen" data-ui><iframe src="/app/" loading="lazy" title="Interactive recovery demo with five sample versions"></iframe></div>
+      </div>
+      <div class="replay-actions"><a href="/app/">Explore the sample project</a><a href="https://github.com/bhnsadhu/ghost-save#run-it-locally">Run it locally</a></div>
     </section>
 
     <section class="wrap section split" id="faq">
@@ -98,8 +165,8 @@
   </main>
   <footer><div class="wrap">
     <a class="brand" href="#top"><img src="/app/logo.png" width="46" height="46" alt="">GhostSave</a>
-    <a href="https://github.com/bhnsadhu/ghost-save">GitHub ↗</a>
-    <a href="#top">Back to top ↑</a>
+    <a href="https://github.com/bhnsadhu/ghost-save">GitHub</a>
+    <a href="#top">Back to top</a>
   </div></footer>
 </body>
 </html>

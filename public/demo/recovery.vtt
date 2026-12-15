@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.480
+A staged invoice includes a free shipping rule.
+
+00:00:02.480 --> 00:00:05.120
+A new edit overwrites it. Git shows zero commits.
+
+00:00:05.120 --> 00:00:08.160
+Run npx github:bhnsadhu/ghost-save
+from the project folder.
+
+00:00:08.160 --> 00:00:11.640
+Search for “shipping”. Two matches appear.
+
+00:00:11.640 --> 00:00:14.560
+Git kept an unnamed copy.
+
+00:00:14.560 --> 00:00:18.040
+The VS Code snapshot shows the missing lines in green.
+
+00:00:18.040 --> 00:00:21.200
+Save a copy to a new folder outside the project.
+
+00:00:21.200 --> 00:00:24.320
+All 399 bytes match the original.
+The current file is unchanged.
